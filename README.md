@@ -5,9 +5,8 @@ policy documents, with policy-grounded responses and citations.
 
 ## Setup and run
 
-**Setup instructions — placeholder:** Verify these commands in the target
-environment after dependencies are approved and installed. This foundation
-task does not install packages.
+The project has been implemented and tested. The following commands install
+the dependencies and start the API.
 
 ```bash
 python3 -m venv .venv
@@ -33,18 +32,20 @@ python -m pytest
 
 ## Evaluation results
 
-With the API running locally, collect responses for all 15 assessment
-questions using:
+The initial evaluation collection process was performed with the API running
+locally. To collect responses for all 15 assessment questions, use:
 
 ```bash
 python evaluation/run_evaluation.py
 ```
 
 The runner writes `evaluation/results.csv` with the contract's required
-columns. It leaves `outcome` blank and identifies collected rows awaiting
-manual review; compare each answer and citation with the policy evidence
-before assigning a permitted outcome. The runner does not grade answers. To
-retry selected IDs while preserving all other existing rows, use:
+columns. During collection it leaves `outcome` blank and identifies collected
+rows awaiting manual review; it does not grade answers. The collected answers
+and citations were then manually graded against the policy evidence. The
+committed `evaluation/results.csv` contains the completed evaluation, with
+outcomes assigned for all 15 rows. To retry selected IDs while preserving all
+other existing rows, use:
 
 ```bash
 python evaluation/run_evaluation.py --ids 1 14
